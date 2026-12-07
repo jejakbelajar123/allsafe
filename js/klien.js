@@ -55,7 +55,7 @@ var Modal = {
     var box = document.createElement('div'); box.className = (o.laci ? 'laci' : 'modal') + ' ' + (o.kelas || ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
     box.innerHTML = '<div class="modal-h"><h2>' + esc(o.judul || '') + '</h2><button class="btn hantu ikon" data-tutup aria-label="Tutup">' + ik('x') + '</button></div><div class="modal-b">' + (o.isi || '') + '</div>' + (o.kaki ? '<div class="modal-f">' + o.kaki + '</div>' : '');
     lt.appendChild(box); document.body.appendChild(lt); document.body.style.overflow = 'hidden';
-    var self = this, api = { el: box, tutup: function () { lt.remove(); self.tumpuk = self.tumpuk.filter(function (x) { return x !== api; }); if (!self.tumpuk.length) document.body.style.overflow = ''; if (o.onTutup) o.onTutup(); } };
+    var self = this, api = { el: box, wajib: !!o.wajib, tutup: function () { lt.remove(); self.tumpuk = self.tumpuk.filter(function (x) { return x !== api; }); if (!self.tumpuk.length) document.body.style.overflow = ''; if (o.onTutup) o.onTutup(); } };
     lt.addEventListener('mousedown', function (e) { if (e.target === lt && !o.wajib) api.tutup(); });
     box.addEventListener('click', function (e) { if (e.target.closest('[data-tutup]')) api.tutup(); });
     this.tumpuk.push(api);
@@ -71,7 +71,7 @@ var Modal = {
       $('#kfYa', m.el).onclick = function () { var a = opsi.alasan ? $('#kfAlasan', m.el).value.trim() : true; if (opsi.alasan && !a) { $('#kfAlasan', m.el).focus(); return; } var cb = ok; ok = function () { }; m.tutup(); cb(a); };
     });
   },
-  tutupSemua: function () { this.tumpuk.slice().forEach(function (m) { m.tutup(); }); }
+  tutupSemua: function (paksa) { this.tumpuk.slice().forEach(function (m) { if (paksa || !m.wajib) m.tutup(); }); }   /* popup wajib (mis. PIN baru) bertahan saat halaman dimuat ulang */
 };
 
 /* ---------------- API (turbo2 §4.1) ---------------- */
